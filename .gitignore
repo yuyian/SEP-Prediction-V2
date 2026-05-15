@@ -1,0 +1,10 @@
+.DS_Store
+**/__pycache__/
+*.pyc
+.Rhistory
+.Rapp.history
+
+# Raw files over GitHub LFS 2 GB limit — keep locally or host externally
+Features-1986-2025/goes_xrs_raw.csv
+Features-1986-2025/GOES-XRS/goes_xrs_sat06.csv
+Features-1986-2025/GOES-XRS/goes_xrs_sat08.csv
