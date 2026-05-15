@@ -1,6 +1,6 @@
 # SEP-Prediction-V2
 
-Enhanced operational prediction of solar energetic particle (SEP) events using multi-source solar drivers (active regions, flares, CMEs, proton flux, X-rays) and a stratified multi-task neural model (MTM).
+Enhanced operational prediction of solar energetic particle (SEP) events using multi-source solar drivers (active regions, flares, CMEs, proton flux, X-rays) and a stratified multi-task neural model (SEPNET-Ov2).
 
 ## Repository layout
 
@@ -77,9 +77,9 @@ python Main_Operational_SEP.py --seed-sweep 7,13,26,42,73
 | **`multitask_model.py`** | Core MTM implementation: LSTM architecture, multi-task loss (regression + classification per predictor prefix), training/evaluation loops, feature selection, threshold/temperature calibration, and metric reporting. |
 | **`optuna_mtm_stratified.py`** | Optuna objective factory for MTM (`create_mtm_optuna_objective`): tunes hyperparameters on validation metrics only. |
 | **`split_helpers.py`** | Stratified random train/test split and validation holdout inside the training pool (`split_train_test`, `split_fit_val`). |
-| **`export_stratified_predictions.py`** | Formats and exports MTM test predictions (calibrated vs uncalibrated class labels, multi-repeat long tables). |
-| **`tree_teacher_guidance.py`** | Optional XGBoost / Random Forest “teacher” models for meta-features and distillation into the MTM; validation-only backend selection. |
-| **`xgb_guidance_policy.py`** | Heuristic policy (`off` / `meta` / `distill` / `meta+distill`) for when and how strongly to use tree-teacher guidance, based on fit/val diagnostics. |
+| **`export_stratified_predictions.py`** | Formats and exports mopdel test predictions (calibrated vs uncalibrated class labels, multi-repeat long tables). |
+| **`tree_teacher_guidance.py`** | Optional XGBoost / Random Forest “teacher” models for meta-features and distillation into the model; validation-only backend selection. |
+| **`xgb_guidance_policy.py`** | Heuristic policy for when and how strongly to use tree-teacher guidance, based on fit/val diagnostics. |
 
 `Main_Operational_SEP.py` imports these modules; you normally do not run them standalone.
 
@@ -91,7 +91,7 @@ python Main_Operational_SEP.py --seed-sweep 7,13,26,42,73
 |------|------|
 | **`fetch_solar_data.ipynb`** | **Data acquisition notebook.** Downloads or queries upstream solar data and writes raw CSVs into `Features-1986-2025/` (paths configurable per function). Typical sources: |
 
-- **SHARP** / **SMARP** — HMI active-region parameters (DRMS)
+- **SHARP** / **SMARP** — HMI active-region parameters (drms)
 - **GOES flares** — HEK flare list (`flare_raw.csv`)
 - **GOES XRS** — soft X-ray flux, multi-satellite (`goes_xrs_raw.csv`, per-satellite files)
 - **GOES >10 MeV proton flux** — HAPI (`goes_10mev_flux_raw.csv`)
