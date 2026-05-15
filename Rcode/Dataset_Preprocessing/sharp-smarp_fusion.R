@@ -1,15 +1,30 @@
+# =============================================================================
+# sharp-smarp_fusion.R
+# Fuse SDO/HMI SHARP (disk-centre) and SMARP (heliographic) active-region parameters.
+# Maps SHARP onto SMARP in 96-min windows, then stepwise-regresses SHARP from SMARP.
+#
+# Inputs:
+#   Features-1986-2025/sharp_raw.csv
+#   Features-1986-2025/smarp_raw.csv
+#
+# Output:
+#   Features-1986-2025/SMHARP.csv
+# =============================================================================
+
 rm(list=ls())
 library(lubridate)
 library(readr)
 library(data.table)
-setwd("~/pphd-files/Enhanced SEP/")
+setwd("~/pphd-files/SEP-Prediction-V2/")
+
+# --- Load SHARP and SMARP; parse HMI T_REC timestamps (UTC) ---
 sharp_raw=fread("Features-1986-2025/sharp_raw.csv")
 sharp_raw$T_REC_posix=as.POSIXct(gsub("_TAI$", "", sharp_raw$T_REC),format = "%Y.%m.%d_%H:%M:%S", tz = "UTC")
 
 smarp_raw=fread("Features-1986-2025/smarp_raw.csv")
 smarp_raw$T_REC_posix=as.POSIXct(gsub("_TAI$", "", smarp_raw$T_REC),format = "%Y.%m.%d_%H:%M:%S", tz = "UTC")
 ##------------------------------------------------------------------------------
-## For the SMARP
+## SMARP: clean metadata, zero-fill sentinels, nearest-time imputation per AR
 ##------------------------------------------------------------------------------
 summary(smarp_raw)
 dt_smarp=as.data.table(smarp_raw)
@@ -62,7 +77,7 @@ dt_smarp=dt_smarp[-temp,]
 summary(dt_smarp)
 smarp_impute=dt_smarp
 ##------------------------------------------------------------------------------
-## For the SHARP
+## SHARP: same cleaning pipeline as SMARP (different column set / scaling)
 ##------------------------------------------------------------------------------
 summary(sharp_raw)
 dt_sharp=as.data.table(sharp_raw)
@@ -124,7 +139,7 @@ dt_sharp=dt_sharp[-temp,]
 summary(dt_sharp)
 sharp_impute=dt_sharp
 ###-----------------------------------------------------------------------------
-### overlapped duration for sharp and smarp
+### Overlap era: SMARP (1986+) extended backward using SHARP (2010+) via mapping
 ###-----------------------------------------------------------------------------
 
 time_start_sharp=min(sharp_impute$T_REC_posix)
@@ -190,6 +205,7 @@ names(Predict_SHMARP)=c(paste0("SHARP_",sharp_from_smarp) ,
                        paste0("SMARP_",names(smarp_unlap)) )
 Predict_SHMARP[,paste0("SMARP_",names(smarp_unlap))]=smarp_unlap
 summary(Predict_SHMARP)
+# Match SMARP rows to SHARP in 96-min cadence windows (HMI standard interval)
 window_starts=seq(time_start_sharp,time_end_smarp,by="96 min")
 for(win_start in window_starts){
   win_start=as.POSIXct(win_start,format="%Y-%m-%d %H:%M:%S",tz="UTC")
@@ -285,6 +301,7 @@ SMARP_features = names(Merged_SHMARP)[grep("SMARP_", names(Merged_SHMARP))]
 Merged_SHMARP2=Merged_SHMARP
 SMARP_features = setdiff(SMARP_features,"SMARP_T_REC_posix")
 
+# --- Stepwise models: predict SHARP shared then SHARP-only features from SMARP ---
 library(MASS)
 library(Metrics)
 for(SHARP_feat in SHARP_shared_features){
@@ -342,8 +359,7 @@ for(SHARP_feat in SHARP_specific_features){
 }
 
 
-######--------------------------------------------------------------------------
-
+# --- Stack SMARP-predicted pre-SHARP era with native SHARP records ---
 features_comb=c(setdiff(SHARP_features,"SHARP_NOAA_AR"),"SMARP_NOAA_AR","SMARP_T_REC_posix")
 names_Predict_SHARP=sub("^SMARP_", "", sub("^SHARP_", "", features_comb))
 Predict_SHARP=Predict_SHMARP[,features_comb]
