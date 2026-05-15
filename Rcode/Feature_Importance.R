@@ -29,9 +29,9 @@ library(tidyr)
 library(purrr)
 library(ggpubr)
 
-REPO_ROOT <- normalizePath("~/pphd-files/SEPNET-Ov2", mustWork = FALSE)
+REPO_ROOT <- normalizePath("~/pphd-files/SEP-Prediction-V2", mustWork = FALSE)
 if (!dir.exists(file.path(REPO_ROOT, "Data"))) {
-  stop("Repository root not found. Set REPO_ROOT to your SEPNET-Ov2 clone.")
+  stop("Repository root not found. Set REPO_ROOT to your SEP-Prediction-V2 clone.")
 }
 setwd(REPO_ROOT)
 

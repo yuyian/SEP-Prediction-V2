@@ -7,9 +7,9 @@ library(lubridate)
 library(readr)
 library(data.table)
 
-REPO_ROOT <- normalizePath("~/pphd-files/SEPNET-Ov2", mustWork = FALSE)
+REPO_ROOT <- normalizePath("~/pphd-files/SEP-Prediction-V2", mustWork = FALSE)
 if (!dir.exists(file.path(REPO_ROOT, "Features-1986-2025"))) {
-  stop("Repository root not found. Set REPO_ROOT to your SEPNET-Ov2 clone.")
+  stop("Repository root not found. Set REPO_ROOT to your SEP-Prediction-V2 clone.")
 }
 setwd(REPO_ROOT)
 
