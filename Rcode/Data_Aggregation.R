@@ -130,6 +130,7 @@ Time_XRS <- All_features$XRS$time_posix
 # Default log10 flare strength when no flares in the window (1e-10 W/m^2).
 FLARE_LOG_STRENGTH_EMPTY <- log10(1e-10)
 
+
 message(
   "Aggregating ", length(window_start), " windows (",
   WINDOW_HOURS, " h + ", WINDOW_HOURS, " h future) ..."
@@ -281,7 +282,12 @@ for (start in window_start) {
   Matched[["Future_Flare_num"]] <- nrow(future_flare)
   Matched[["Future_DONKICME_num"]] <- nrow(future_cdaw_donki)
   Matched[["Future_CDAWCME_num"]] <- nrow(future_cdaw_cme)
-
+  
+  if(nrow(future_cdaw_donki)>0){
+    Matched[["Future_DONKICME_speed_km_s_max"]]=max(future_cdaw_donki$speed_km_s)
+  }else{ 
+    Matched[["Future_DONKICME_speed_km_s_max"]]=0}
+  
   if (nrow(future_proton) > 0) {
     Matched[["Future_ProtonFlux_max"]] <- max(future_proton$ProtonFlux)
     Matched[["Future_log_ProtonFlux_max"]] <- log10(max(future_proton$ProtonFlux))
