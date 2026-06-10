@@ -114,10 +114,10 @@ GSEP_end_time <- df_SEP[["General_end_time"]]
 
 # --- Rolling windows (24 h current + 24 h future) ----------------------------
 WINDOW_HOURS <- 24L
-range_start <- as.POSIXct("1986-02-02 00:00:00", tz = "UTC")
-range_end <- as.POSIXct("2025-09-10 23:59:00", tz = "UTC")
+range_start <- as.POSIXct("1986-02-03 00:00:00", tz = "UTC")
+range_end <- as.POSIXct("2025-09-09 23:59:00", tz = "UTC")
 
-window_start <- seq(from = range_start, to = range_end, by = paste(WINDOW_HOURS, "hours"))
+window_start <- seq(from = range_start, to = range_end, by ="1 hours") # by = paste(WINDOW_HOURS, "hours"))
 window_start <- as.POSIXct(window_start, format = "%Y/%m/%d %H:%M:%S", tz = "UTC")
 
 Time_SMHARP <- All_features$SMHARP$T_REC_posix
@@ -285,8 +285,12 @@ for (start in window_start) {
   
   if(nrow(future_cdaw_donki)>0){
     Matched[["Future_DONKICME_speed_km_s_max"]]=max(future_cdaw_donki$speed_km_s)
+    Matched[["Future_log_DONKICME_speed_km_s_max"]]=log10(max(future_cdaw_donki$speed_km_s)+10^-4)
+    
   }else{ 
-    Matched[["Future_DONKICME_speed_km_s_max"]]=0}
+    Matched[["Future_DONKICME_speed_km_s_max"]]=0
+    Matched[["Future_log_DONKICME_speed_km_s_max"]]=log10(10^-4)
+    }
   
   if (nrow(future_proton) > 0) {
     Matched[["Future_ProtonFlux_max"]] <- max(future_proton$ProtonFlux)
@@ -320,7 +324,7 @@ rolling_combinded2$window_end <- as.POSIXct(
   tz = "UTC"
 )
 
-OUT_CSV <- "Data/rolling_combinded_seq_24hours.csv"
+OUT_CSV <- "Data/rolling_combinded_seq_1hours.csv"
 dir.create("Data", showWarnings = FALSE, recursive = TRUE)
 write.csv(rolling_combinded2, file = OUT_CSV, row.names = FALSE)
 
