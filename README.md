@@ -162,4 +162,5 @@ python Main_Operational_SEP.py
 ## Citation & contact
 **Yian Yu**, Yang Chen∗, Lulu Zhao, Kathryn Whitman, Ward Manchester, and Tamas Gombosi. (2026). Realtime forecasting of solar energetic particle event and proton flux 
 using multi-source solar observations and multi-task deep learning. Scientific Report, https://doi.org/10.1038/s41598-026-66110-2
+
 Contact: yianyu@umich.edu
