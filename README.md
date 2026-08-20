@@ -1,6 +1,6 @@
 # SEP-Prediction-V2
 
-Enhanced operational prediction of solar energetic particle (SEP) events using multi-source solar drivers (active regions, flares, CMEs, proton flux, X-rays) and a stratified multi-task neural model (SEPNET-Ov2).
+Enhanced operational prediction of solar energetic particle (SEP) events using multi-source solar drivers (active regions, flares, CMEs, proton flux, X-rays) and a stratified multi-task neural model (SEPNET-PRISM).
 
 ## Repository layout
 
@@ -160,5 +160,6 @@ python Main_Operational_SEP.py
 ---
 
 ## Citation & contact
-
-Add citation, license, and contact details here as appropriate for your release.
+**Yian Yu**, Yang Chen∗, Lulu Zhao, Kathryn Whitman, Ward Manchester, and Tamas Gombosi. (2026). Realtime forecasting of solar energetic particle event and proton flux 
+using multi-source solar observations and multi-task deep learning. Scientific Report, https://doi.org/10.1038/s41598-026-66110-2
+Contact: yianyu@umich.edu
